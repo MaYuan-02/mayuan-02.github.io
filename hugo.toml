@@ -1,7 +1,13 @@
 baseURL = 'https://mayuan-02.github.io/'
-languageCode = 'zh-cn'
+languageCode = 'zh-CN'
+defaultContentLanguage = 'zh'
+hasCJKLanguage = true
 title = '我的博客'
 theme = 'stack'
+enableRobotsTXT = true
+
+[build]
+    noJSConfigInAssets = true
 
 # 每页文章数
 [pagination]
@@ -13,11 +19,15 @@ enableGitInfo = true
 # 主栏目设置
 [params]
     mainSections = ["posts"]
-    subtitle = "记录学习与生活"
-    favicon = "img/avatar.png"
+    description = "记录学习、技术和生活。"
+    favicon = "img/favicon.png"
 
-    # 主题颜色：auto, light, dark
-    theme = "auto"
+    [params.colorScheme]
+        default = "auto"
+
+    [params.dateFormat]
+        published = "2006年1月2日"
+        lastUpdated = "2006年1月2日"
 
     # 页脚配置
     [params.footer]
@@ -25,15 +35,7 @@ enableGitInfo = true
 
     # 侧边栏配置
     [params.sidebar]
-        emoji = "📝"
-        # avatar 设置为空，使用主题默认头像
-        avatar = ""
-
-    # 作者信息
-    [params.author]
-        name = "作者名字"
-        email = "your@email.com"
-        link = "https://example.org"
+        subtitle = "记录学习与生活"
 
     # 文章配置
     [params.article]
@@ -43,20 +45,6 @@ enableGitInfo = true
         [params.article.license]
             enabled = true
             default = '本文采用 [知识共享署名 - 非商业性使用 - 相同方式共享 4.0 国际许可协议](https://creativecommons.org/licenses/by-nc-sa/4.0/) 进行许可。'
-
-    # 社交链接
-    [[params.socialLinks]]
-        icon = "github"
-        name = "GitHub"
-        url = "https://github.com/yourusername"
-    [[params.socialLinks]]
-        icon = "twitter"
-        name = "Twitter"
-        url = "https://twitter.com/yourusername"
-    [[params.socialLinks]]
-        icon = "email"
-        name = "Email"
-        url = "mailto:your@email.com"
 
     # 小工具配置
     [params.widgets]
@@ -94,6 +82,11 @@ enableGitInfo = true
         pageRef = "/posts"
         weight = 10
     [[menu.main]]
+        identifier = "search"
+        name = "搜索"
+        pageRef = "/page/search"
+        weight = 15
+    [[menu.main]]
         identifier = "categories"
         name = "分类"
         pageRef = "/categories"
@@ -113,6 +106,18 @@ enableGitInfo = true
         name = "归档"
         pageRef = "/page/archives"
         weight = 50
+    [[menu.social]]
+        identifier = "github"
+        name = "GitHub"
+        url = "https://github.com/MaYuan-02"
+        [menu.social.params]
+            icon = "brand-github"
+    [[menu.social]]
+        identifier = "rss"
+        name = "RSS"
+        url = "/index.xml"
+        [menu.social.params]
+            icon = "rss"
 
 # 隐私配置
 [privacy]

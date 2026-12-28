@@ -1,5 +1,6 @@
 ---
 title: "IronClaw：用 Rust + WASM 重构 AI Agent 的安全边界"
+description: "从运行时隔离和工具权限入手，梳理 IronClaw 怎样为 AI Agent 划分安全边界。"
 date: 2026-03-10T00:00:00Z
 lastmod: 2026-03-10T00:00:00Z
 draft: false

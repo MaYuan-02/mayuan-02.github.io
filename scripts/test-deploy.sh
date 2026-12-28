@@ -1,36 +1,17 @@
 #!/bin/bash
+set -euo pipefail
 
-echo "Testing Hugo site build process..."
+cd "$(dirname "$0")/.."
 
-# Check if hugo is installed
-if ! command -v hugo &> /dev/null; then
-    echo "Hugo is not installed. Installing..."
-    # This is meant for local testing, you might need to adapt based on your system
-    echo "Please install hugo first: https://gohugo.io/getting-started/installing/"
+if ! command -v hugo >/dev/null; then
+    echo "请先安装 Hugo Extended，版本见 .github/workflows/deploy.yml。" >&2
     exit 1
 fi
 
-echo "Hugo version: $(hugo version)"
-
-# Check if config file exists
-if [ ! -f "hugo.toml" ]; then
-    echo "hugo.toml not found!"
+if [ ! -f themes/stack/theme.toml ]; then
+    echo "请先运行 git submodule update --init --recursive。" >&2
     exit 1
 fi
 
-echo "Configuration check passed."
-
-# Attempt to build the site
-echo "Building site..."
-hugo --minify --verbose
-
-if [ $? -eq 0 ]; then
-    echo "Build succeeded!"
-    echo "Your site files are in the 'public' directory."
-    echo "You can serve it locally using: hugo server"
-else
-    echo "Build failed!"
-    exit 1
-fi
-
-echo "Deployment test completed successfully!"
+hugo version
+hugo --minify "$@"

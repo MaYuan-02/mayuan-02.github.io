@@ -23,7 +23,7 @@ layout: "single"
 
 ## 📬 联系我
 
-- 📧 邮箱：734839069@qq.com
+- 📧 邮箱：[734839069@qq.com](mailto:734839069@qq.com)
 - 💻 GitHub：[@MaYuan-02](https://github.com/MaYuan-02)
 
 ## 🙏 感谢
